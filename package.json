@@ -1,0 +1,54 @@
+{
+  "name": "freedom-adblocker",
+  "version": "1.0.0",
+  "description": "A beautiful and powerful ad blocker Chrome extension with animated UI",
+  "main": "manifest.json",
+  "scripts": {
+    "build": "echo 'Extension is ready to load in Chrome'",
+    "test": "echo 'Open demo.html in Chrome to test the extension'",
+    "install": "echo 'Load the extension folder in Chrome extensions page'"
+  },
+  "keywords": [
+    "adblocker",
+    "chrome-extension",
+    "ad-blocking",
+    "tracker-blocking",
+    "privacy",
+    "freedom",
+    "beautiful-ui",
+    "animated"
+  ],
+  "author": "Freedom AdBlocker Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/freedom-adblocker.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/freedom-adblocker/issues"
+  },
+  "homepage": "https://github.com/yourusername/freedom-adblocker#readme",
+  "engines": {
+    "chrome": ">=88"
+  },
+  "manifest": {
+    "version": 3,
+    "permissions": [
+      "webRequest",
+      "webRequestBlocking",
+      "storage",
+      "activeTab",
+      "scripting"
+    ]
+  },
+  "files": [
+    "manifest.json",
+    "popup.html",
+    "popup.js",
+    "background.js",
+    "content.js",
+    "README.md",
+    "install.md",
+    "demo.html"
+  ]
+}

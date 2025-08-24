@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freedom AdBlocker Demo Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .header {
+            text-align: center;
+            background: linear-gradient(45deg, #ff3b30, #ff9500, #ffcc00, #34c759, #007aff);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .ad-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 2px dashed #ff3b30;
+            border-radius: 10px;
+            background: #fff5f5;
+        }
+        
+        .ad-section h3 {
+            color: #ff3b30;
+            margin-top: 0;
+        }
+        
+        .ad-element {
+            background: #ffeb3b;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .tracker-element {
+            background: #e3f2fd;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            color: #1976d2;
+        }
+        
+        .instructions {
+            background: #e8f5e8;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #4caf50;
+            margin: 20px 0;
+        }
+        
+        .instructions h3 {
+            color: #2e7d32;
+            margin-top: 0;
+        }
+        
+        .test-button {
+            background: linear-gradient(45deg, #007aff, #5856d6);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px 5px;
+            transition: transform 0.2s;
+        }
+        
+        .test-button:hover {
+            transform: translateY(-2px);
+        }
+        
+        .status {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 5px solid #ffc107;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🚀 Freedom AdBlocker Demo Page</h1>
+        <p>Test your ad blocker extension with these simulated ad elements</p>
+    </div>
+
+    <div class="content">
+        <div class="instructions">
+            <h3>📋 How to Test</h3>
+            <ol>
+                <li>Install the Freedom AdBlocker extension</li>
+                <li>Refresh this page</li>
+                <li>Watch as ad-like elements get blocked and hidden</li>
+                <li>Check the extension popup for blocking statistics</li>
+            </ol>
+        </div>
+
+        <div class="status">
+            <h3>🔍 Current Status</h3>
+            <p>If you see this message, the page loaded successfully. Ad elements below should be hidden if your extension is working.</p>
+        </div>
+
+        <h2>🎯 Test Ad Elements (Should be Hidden)</h2>
+        
+        <div class="ad-section">
+            <h3>Google Ads Simulation</h3>
+            <div class="ad-element" id="google_ads_1">Google AdSense Banner</div>
+            <div class="ad-element" id="ad-banner">Ad Banner</div>
+            <div class="ad-element" id="banner-ad">Banner Advertisement</div>
+        </div>
+
+        <div class="ad-section">
+            <h3>Facebook Ads Simulation</h3>
+            <div class="ad-element" id="facebook-ad">Facebook Sponsored Post</div>
+            <div class="ad-element" id="sponsored-content">Sponsored Content</div>
+            <div class="ad-element" id="promoted-post">Promoted Post</div>
+        </div>
+
+        <div class="ad-section">
+            <h3>General Ad Elements</h3>
+            <div class="ad-element" id="advertisement">Advertisement</div>
+            <div class="ad-element" id="ads-container">Ads Container</div>
+            <div class="ad-element" id="ad-wrapper">Ad Wrapper</div>
+        </div>
+
+        <h2>📊 Test Tracker Elements (Should be Hidden)</h2>
+        
+        <div class="ad-section">
+            <h3>Analytics & Tracking</h3>
+            <div class="tracker-element" id="analytics-pixel">Analytics Pixel</div>
+            <div class="tracker-element" id="tracking-beacon">Tracking Beacon</div>
+            <div class="tracker-element" id="pixel-tracking">Pixel Tracking</div>
+        </div>
+
+        <h2>🧪 Interactive Tests</h2>
+        
+        <button class="test-button" onclick="addNewAd()">Add New Ad Element</button>
+        <button class="test-button" onclick="addNewTracker()">Add New Tracker</button>
+        <button class="test-button" onclick="checkExtensionStatus()">Check Extension Status</button>
+        
+        <div id="dynamic-content"></div>
+    </div>
+
+    <script>
+        // Simulate ad and tracker elements that should be blocked
+        function addNewAd() {
+            const container = document.getElementById('dynamic-content');
+            const newAd = document.createElement('div');
+            newAd.className = 'ad-element';
+            newAd.id = 'dynamic-ad-' + Date.now();
+            newAd.textContent = 'Dynamic Ad Element (Should be Hidden)';
+            container.appendChild(newAd);
+            
+            // The extension should hide this element
+            setTimeout(() => {
+                if (newAd.style.display !== 'none') {
+                    newAd.style.background = '#ffcdd2';
+                    newAd.textContent += ' - NOT HIDDEN (Extension may not be working)';
+                }
+            }, 1000);
+        }
+        
+        function addNewTracker() {
+            const container = document.getElementById('dynamic-content');
+            const newTracker = document.createElement('div');
+            newTracker.className = 'tracker-element';
+            newTracker.id = 'dynamic-tracker-' + Date.now();
+            newTracker.textContent = 'Dynamic Tracker Element (Should be Hidden)';
+            container.appendChild(newTracker);
+            
+            // The extension should hide this element
+            setTimeout(() => {
+                if (newTracker.style.display !== 'none') {
+                    newTracker.style.background = '#ffcdd2';
+                    newTracker.textContent += ' - NOT HIDDEN (Extension may not be working)';
+                }
+            }, 1000);
+        }
+        
+        function checkExtensionStatus() {
+            const statusDiv = document.querySelector('.status');
+            if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.id) {
+                statusDiv.style.background = '#d4edda';
+                statusDiv.style.borderLeftColor = '#28a745';
+                statusDiv.innerHTML = '<h3>✅ Extension Detected</h3><p>Chrome extension APIs are available. Your Freedom AdBlocker should be working!</p>';
+            } else {
+                statusDiv.style.background = '#f8d7da';
+                statusDiv.style.borderLeftColor = '#dc3545';
+                statusDiv.innerHTML = '<h3>❌ Extension Not Detected</h3><p>Chrome extension APIs are not available. Make sure you have the extension installed and enabled.</p>';
+            }
+        }
+        
+        // Check extension status on page load
+        window.addEventListener('load', checkExtensionStatus);
+    </script>
+</body>
+</html>

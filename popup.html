@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to the Zest House!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee+Spice&family=Poppins:ital,wght@0,400;1,600&display=swap" rel="stylesheet">
+    <style>
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 400px;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column; /* Stack title and quotes vertically */
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            
+            /* The "Funky Zest House" Background */
+            background: linear-gradient(315deg, hsla(291, 64%, 42%, 1), hsla(333, 100%, 53%, 1), hsla(58, 100%, 50%, 1), hsla(119, 100%, 50%, 1));
+            background-size: 800% 800%;
+            animation: funkyGradient 12s ease infinite;
+        }
+
+        /* Keyframes for the zesty background */
+        @keyframes funkyGradient {
+            0%{background-position:0% 50%}
+            50%{background-position:100% 50%}
+            100%{background-position:0% 50%}
+        }
+
+        .welcome-container {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        .welcome-text {
+            font-family: 'Bungee Spice', sans-serif;
+            text-align: center;
+            font-size: clamp(1.8rem, 8vw, 3rem);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            
+            /* The 7-Colour Rainbow Text! */
+            background: linear-gradient(90deg, 
+                #ff3b30, /* Red */
+                #ff9500, /* Orange */
+                #ffcc00, /* Yellow */
+                #34c759, /* Green */
+                #007aff, /* Blue */
+                #5856d6, /* Indigo */
+                #af52de  /* Violet */
+            );
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            
+            /* Animate the text gradient and a funky wiggle */
+            animation: textGradient 5s linear infinite, wiggle 4s ease-in-out infinite;
+        }
+        
+        @keyframes textGradient {
+            to { background-position: -200% center; }
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-1deg) skewX(-2deg); }
+            50% { transform: rotate(1deg) skewX(2deg); }
+        }
+
+        .quotes-container {
+            width: 80%;
+            min-height: 120px; /* Adjusted for popup size */
+            text-align: center;
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        .quote {
+            font-family: 'Poppins', sans-serif;
+            font-style: italic;
+            font-weight: 600;
+            font-size: clamp(1rem, 2.5vw, 1.5rem);
+            color: white;
+            position: absolute;
+            width: 100%;
+            left: 0;
+            opacity: 0; /* Start invisible */
+            animation: shimmer 10s ease-in-out infinite;
+        }
+
+        /* Slightly different vertical starting positions */
+        .quote:nth-child(1) { top: 10%; animation-delay: 0s; }
+        .quote:nth-child(2) { top: 30%; animation-delay: 2.5s; }
+        .quote:nth-child(3) { top: 50%; animation-delay: 5s; }
+        .quote:nth-child(4) { top: 70%; animation-delay: 7.5s; }
+
+        @keyframes shimmer {
+            0% { opacity: 0; transform: translate(20px, 10px) scale(0.9); text-shadow: none; }
+            20% { opacity: 1; transform: translate(0, 0) scale(1); text-shadow: 0 0 15px rgba(255, 255, 255, 0.8); }
+            80% { opacity: 1; transform: translate(0, 0) scale(1); text-shadow: 0 0 15px rgba(255, 255, 255, 0.8); }
+            100% { opacity: 0; transform: translate(-20px, -10px) scale(0.9); text-shadow: none; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="welcome-container">
+        <h1 class="welcome-text">
+            Welcome to the World of Freedom !!
+        </h1>
+    </div>
+
+    <div class="quotes-container">
+        <p class="quote">"Creativity is intelligence having fun."</p>
+        <p class="quote">"Live in the sunshine, swim the sea, drink the wild air."</p>
+        <p class="quote">"Be yourself; everyone else is already taken."</p>
+        <p class="quote">"Your very existence is an act of rebellion."</p>
+    </div>
+
+</body>
+</html>
